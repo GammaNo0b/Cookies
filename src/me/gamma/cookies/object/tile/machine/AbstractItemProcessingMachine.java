@@ -3,7 +3,6 @@ package me.gamma.cookies.object.tile.machine;
 
 
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -215,42 +214,12 @@ public abstract class AbstractItemProcessingMachine<T extends AbstractItemProces
 	 * @param items the list of items to consume
 	 * @return whether all items could be consumed
 	 */
-	protected boolean consumeInputs(List<ItemStack> items) {
-		consumeInputs(items, this.getItemInputs(), this.lockInput ? 1 : 0);
+	protected boolean consumeIngredients(List<ItemStack> items) {
+		this.consumeItemInputs(items, this.lockInput ? 1 : 0);
 		if(this.useOutput && !items.isEmpty())
-			consumeInputs(items, this.getItemOutputs(), 0);
+			ItemConsumer.consumeItemInputs(this.getItemOutputs(), items, 0);
 
 		return items.isEmpty();
-	}
-
-
-	private static void consumeInputs(List<ItemStack> items, List<Provider<ItemStack>> inputs, int keep) {
-		Iterator<ItemStack> iterator = items.iterator();
-		while(iterator.hasNext()) {
-			ItemStack stack = iterator.next();
-			if(ItemUtils.isEmpty(stack)) {
-				iterator.remove();
-				continue;
-			}
-
-			int amount = stack.getAmount();
-
-			for(Provider<ItemStack> provider : inputs) {
-				if(provider.isEmpty())
-					continue;
-
-				if(!provider.match(stack))
-					continue;
-
-				amount -= provider.get(amount);
-				if(amount <= 0)
-					break;
-			}
-
-			stack.setAmount(amount);
-			if(ItemUtils.isEmpty(stack))
-				iterator.remove();
-		}
 	}
 
 }

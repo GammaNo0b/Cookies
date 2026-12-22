@@ -3,6 +3,7 @@ package me.gamma.cookies.object.item;
 
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
@@ -249,6 +250,44 @@ public interface ItemSupplier extends DataStorage {
 			stack = consumer.apply(stack);
 			return new Pair<>(stack, ItemUtils.isEmpty(stack) ? 0 : stack.getAmount());
 		});
+	}
+
+
+	/**
+	 * Tries to store the single item into this {@link ItemSupplier}. Returns the items that could not be stored.
+	 * 
+	 * @param stack the stack
+	 * @return the rest
+	 */
+	default ItemStack storeItemOutput(ItemStack stack) {
+		return ItemConsumer.addStack(stack, stack.getAmount(), this.getItemOutputs());
+	}
+
+
+	/**
+	 * Tries to store all items from the given list in this {@link ItemSupplier}. Items that could not be stored remain in the list. Returns if all items
+	 * were stored.
+	 * 
+	 * @param items the items to be stored
+	 * @return if the outputs could be stored
+	 */
+	default boolean storeItemOutputs(List<ItemStack> items) {
+		Iterator<ItemStack> iterator = items.iterator();
+		while(iterator.hasNext()) {
+			ItemStack stack = iterator.next();
+			if(ItemUtils.isEmpty(stack)) {
+				iterator.remove();
+				continue;
+			}
+
+			ItemStack rest = this.storeItemOutput(stack);
+			if(ItemUtils.isEmpty(rest))
+				iterator.remove();
+			else
+				stack.setAmount(rest.getAmount());
+		}
+
+		return items.isEmpty();
 	}
 
 

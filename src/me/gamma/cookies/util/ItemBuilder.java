@@ -19,6 +19,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.bukkit.inventory.meta.components.CustomModelDataComponent;
 import org.bukkit.potion.PotionType;
 
 import me.gamma.cookies.object.IItemSupplier;
@@ -66,13 +67,6 @@ public class ItemBuilder {
 	}
 
 
-	@Deprecated
-	public ItemBuilder setLocalizedName(String localizedName) {
-		this.meta.setLocalizedName(localizedName);
-		return this;
-	}
-
-
 	public ItemBuilder setHeadTexture(String texture) {
 		if(this.meta instanceof SkullMeta skull)
 			GameProfileHelper.setSkullTexture(skull, texture);
@@ -80,9 +74,8 @@ public class ItemBuilder {
 	}
 
 
-	@Deprecated
-	public ItemBuilder setCustomModelData(int customModelData) {
-		this.meta.setCustomModelData(customModelData);
+	public ItemBuilder setCustomModelDataComponent(CustomModelDataComponent customModelData) {
+		this.meta.setCustomModelDataComponent(customModelData);
 		return this;
 	}
 

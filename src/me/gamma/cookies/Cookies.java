@@ -31,6 +31,7 @@ import me.gamma.cookies.feature.FlameArrowIngniteFeature;
 import me.gamma.cookies.feature.FlowerSpreadFeature;
 import me.gamma.cookies.feature.KnockDoorFeature;
 import me.gamma.cookies.feature.LookInBookshelfFeature;
+import me.gamma.cookies.feature.ProjectilesBreakGlassFeature;
 import me.gamma.cookies.feature.SpawnerFix;
 import me.gamma.cookies.feature.SuspiciousHidingFeature;
 import me.gamma.cookies.init.Blocks;
@@ -194,6 +195,7 @@ public class Cookies extends JavaPlugin {
 		this.features.register(new FlowerSpreadFeature());
 		this.features.register(new KnockDoorFeature());
 		this.features.register(new LookInBookshelfFeature());
+		this.features.register(new ProjectilesBreakGlassFeature());
 		this.features.register(new SpawnerFix());
 		this.features.register(new SuspiciousHidingFeature());
 	}

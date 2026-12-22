@@ -19,7 +19,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.RecipeChoice;
 
 import me.gamma.cookies.object.block.machine.AbstractCraftingMachineBlock;
-import me.gamma.cookies.object.block.machine.MachineConstants;
 import me.gamma.cookies.object.block.machine.MachineUpgrade;
 import me.gamma.cookies.object.gui.History;
 import me.gamma.cookies.object.gui.book.MachineRecipeBook;
@@ -57,14 +56,8 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 		if(!super.load(chunk, data))
 			return false;
 
-		List<PersistentDataObject> robjs = data.getObjectList(KEY_RESULTS);
-		if(robjs != null) {
-			for(PersistentDataObject robj : robjs) {
-				ItemStack stack = PersistentDataUtils.loadItemStack(robj);
-				if(!ItemUtils.isEmpty(stack))
-					this.results.add(stack);
-			}
-		}
+		this.results.clear();
+		PersistentDataUtils.getList(data, KEY_RESULTS, this.results, PersistentDataUtils::loadItemStack);
 
 		String lastRecipeStr = data.getString(KEY_LAST_RECIPE);
 		this.lastRecipe = this.recipes.get(lastRecipeStr);
@@ -78,17 +71,7 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 		if(!super.save(chunk, data))
 			return false;
 
-		List<PersistentDataObject> robjs = new ArrayList<>();
-		if(!this.results.isEmpty()) {
-			for(ItemStack stack : this.results) {
-				if(!ItemUtils.isEmpty(stack)) {
-					PersistentDataObject robj = new PersistentDataObject(data.getAdapterContext());
-					PersistentDataUtils.saveItemStack(robj, stack);
-					robjs.add(robj);
-				}
-			}
-		}
-		data.setObjectList(KEY_RESULTS, robjs);
+		PersistentDataUtils.setList(data, KEY_RESULTS, this.results, PersistentDataUtils::saveItemStack);
 
 		if(this.lastRecipe != null)
 			data.setString(KEY_LAST_RECIPE, this.lastRecipe.getIdentifier());
@@ -100,7 +83,7 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 	@Override
 	public void setupInventory(Inventory inventory) {
 		super.setupInventory(inventory);
-		inventory.setItem(this.getRecipesSlot(), new ItemBuilder(Material.KNOWLEDGE_BOOK).setName("§bMachine Recipes").build());
+		inventory.setItem(this.customBlock.getRecipesSlot(), new ItemBuilder(Material.KNOWLEDGE_BOOK).setName("§bMachine Recipes").build());
 	}
 
 
@@ -110,7 +93,7 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 			return false;
 
 		int slot = event.getSlot();
-		if(slot == this.getRecipesSlot()) {
+		if(slot == this.customBlock.getRecipesSlot()) {
 			History.add(player, new StaticInventoryTask(gui));
 			MachineRecipeBook.openBook(player, this.customBlock);
 		}
@@ -127,7 +110,7 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 		this.results.clear();
 		this.results.addAll(recipe.getOutputs(this.getUpgradeValue(MachineUpgrade.LUCK)));
 
-		this.consumeInputs(Stream.of(recipe.getIngredients()).map(ingredient -> RecipeInventoryTask.getRawItemFromItemChoice(ingredient, ResultChoice.ORDERED, uses.get(ingredient))).collect(Collectors.toList()));
+		this.consumeIngredients(Stream.of(recipe.getIngredients()).map(ingredient -> RecipeInventoryTask.getRawItemFromItemChoice(ingredient, ResultChoice.ORDERED, uses.get(ingredient))).collect(Collectors.toList()));
 
 		return recipe.getDuration();
 	}
@@ -161,7 +144,7 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 	protected boolean finishProcess() {
 		super.finishProcess();
 
-		while(!this.storeOutputs(this.results))
+		while(!this.storeItemOutputs(this.results))
 			if(!this.tryPushItems())
 				return false;
 
@@ -170,16 +153,6 @@ public abstract class AbstractCraftingMachine<T extends AbstractCraftingMachine<
 		this.results.removeIf(ItemUtils::isEmpty);
 
 		return true;
-	}
-
-
-	/**
-	 * Returns the slot to store the recipe book button.
-	 * 
-	 * @return the slot
-	 */
-	protected int getRecipesSlot() {
-		return MachineConstants.RECIPES_SLOT;
 	}
 
 

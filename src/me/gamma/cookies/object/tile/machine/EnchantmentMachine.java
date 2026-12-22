@@ -200,8 +200,8 @@ public abstract class EnchantmentMachine<D extends EnchantmentMachine.Processing
 			this.process(this.processing);
 		}
 
-		this.processing.item = this.storeOutput(this.processing.item);
-		this.processing.book = this.storeOutput(this.processing.book);
+		this.processing.item = this.storeItemOutput(this.processing.item);
+		this.processing.book = this.storeItemOutput(this.processing.book);
 
 		if(!ItemUtils.isEmpty(this.processing.item) || !ItemUtils.isEmpty(this.processing.book))
 			return false;

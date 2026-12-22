@@ -2,7 +2,6 @@
 package me.gamma.cookies.object.tile.machine;
 
 
-import java.util.Iterator;
 import java.util.List;
 
 import org.bukkit.Chunk;
@@ -17,7 +16,6 @@ import me.gamma.cookies.object.block.machine.AbstractItemGenerationMachineBlock;
 import me.gamma.cookies.object.block.machine.MachineConstants;
 import me.gamma.cookies.object.gui.BlockFaceConfig;
 import me.gamma.cookies.object.gui.ItemInventoryHolder;
-import me.gamma.cookies.object.item.ItemConsumer;
 import me.gamma.cookies.object.item.ItemProvider;
 import me.gamma.cookies.object.item.ItemSupplier;
 import me.gamma.cookies.util.ArrayUtils;
@@ -124,47 +122,6 @@ public abstract class AbstractItemGenerationMachine<T extends AbstractItemGenera
 	public void tick() {
 		this.tryPushItems();
 		super.tick();
-	}
-
-
-	/**
-	 * Tries to store the given item in the output slot.
-	 * 
-	 * @param item the item to be stored
-	 * @return the remaining item
-	 */
-	protected ItemStack storeOutput(ItemStack item) {
-		if(ItemUtils.isEmpty(item))
-			return null;
-
-		return ItemConsumer.addStack(item, item.getAmount(), this.getItemOutputs());
-	}
-
-
-	/**
-	 * Tries to store all items from the given list in the output slot. Items that could not be stored remain in the list. Returns if all items were
-	 * stored.
-	 * 
-	 * @param items the items to be stored
-	 * @return if the outputs could be stored
-	 */
-	protected boolean storeOutputs(List<ItemStack> items) {
-		Iterator<ItemStack> iterator = items.iterator();
-		while(iterator.hasNext()) {
-			ItemStack stack = iterator.next();
-			if(ItemUtils.isEmpty(stack)) {
-				iterator.remove();
-				continue;
-			}
-
-			ItemStack rest = this.storeOutput(stack);
-			if(ItemUtils.isEmpty(rest))
-				iterator.remove();
-			else
-				stack.setAmount(rest.getAmount());
-		}
-
-		return items.isEmpty();
 	}
 
 

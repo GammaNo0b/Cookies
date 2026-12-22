@@ -91,7 +91,7 @@ public abstract class EnderLinkedBlock<T> extends AbstractCustomTileBlock<EnderL
 
 	@Override
 	public void load(World world, PersistentDataObject object) {
-		List<PersistentDataObject> resources = object.getObjectList(KEY_RESOURCES);
+		List<PersistentDataObject> resources = object.getObjectList(KEY_RESOURCES, new ArrayList<>());
 		for(PersistentDataObject o : resources) {
 			UUID owner = PersistentDataUtils.getUUID(o, KEY_OWNER);
 			if(owner == null)

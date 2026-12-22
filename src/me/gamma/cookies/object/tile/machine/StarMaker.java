@@ -285,7 +285,7 @@ public class StarMaker extends AbstractItemProcessingMachine<StarMaker, StarMake
 		super.finishProcess();
 
 		this.tryPushItems();
-		return ItemUtils.isEmpty(this.processing = this.storeOutput(this.processing));
+		return ItemUtils.isEmpty(this.processing = this.storeItemOutput(this.processing));
 	}
 
 	private class ColorConfig implements DataStorage {

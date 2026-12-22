@@ -283,7 +283,7 @@ public class RocketAssembler extends AbstractItemProcessingMachine<RocketAssembl
 		super.finishProcess();
 
 		this.tryPushItems();
-		this.processing = this.storeOutput(this.processing);
+		this.processing = this.storeItemOutput(this.processing);
 		if(ItemUtils.isEmpty(this.processing)) {
 			this.block.getWorld().playSound(block.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_BLAST, SoundCategory.BLOCKS, 1.0F, 1.0F);
 			return true;

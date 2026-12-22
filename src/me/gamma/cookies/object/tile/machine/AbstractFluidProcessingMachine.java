@@ -4,14 +4,14 @@ package me.gamma.cookies.object.tile.machine;
 
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
 import org.bukkit.Chunk;
 import org.bukkit.block.Block;
-import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Inventory;
 
+import me.gamma.cookies.object.block.machine.AbstractFluidGeneratingMachineBlock.TankGui;
 import me.gamma.cookies.object.block.machine.AbstractFluidProcessingMachineBlock;
 import me.gamma.cookies.object.fluid.Fluid;
 import me.gamma.cookies.object.fluid.FluidConsumer;
@@ -19,7 +19,6 @@ import me.gamma.cookies.object.fluid.FluidProvider;
 import me.gamma.cookies.object.fluid.FluidType;
 import me.gamma.cookies.object.gui.BlockFaceConfig.Config;
 import me.gamma.cookies.util.ArrayUtils;
-import me.gamma.cookies.util.ItemBuilder;
 import me.gamma.cookies.util.PersistentDataUtils;
 import me.gamma.cookies.util.collection.PersistentDataObject;
 
@@ -98,13 +97,25 @@ public abstract class AbstractFluidProcessingMachine<T extends AbstractFluidProc
 	}
 
 
+	@Override
+	protected void updateTanks() {
+		super.updateTanks();
+
+		Inventory gui = this.getInventory();
+		for(int i = 0; i < this.customBlock.getInputTanks(); ++i) {
+			TankGui tankGui = this.customBlock.getInputTankGui(i);
+			updateTank(gui, tankGui, this.inputTanks[i], this.customBlock.getInputCapacity());
+		}
+	}
+
+
 	/**
 	 * Returns a map of useable fluids.
 	 * 
 	 * @param block the block
 	 * @return the useable fluids
 	 */
-	protected Map<FluidType, Integer> getUseableItems() {
+	protected Map<FluidType, Integer> getUseableFluids() {
 		Map<FluidType, Integer> fluids = new HashMap<>();
 
 		for(FluidProvider provider : this.getFluidInputs()) {
@@ -116,47 +127,5 @@ public abstract class AbstractFluidProcessingMachine<T extends AbstractFluidProc
 
 		return fluids;
 	}
-
-
-	/**
-	 * Tries to consume all the fluids from the given list from the input tanks of the given block. Returns true if all fluids could be consumed and false
-	 * otherwise. The list of fluids will contain the fluids not being consumed.
-	 * 
-	 * @param fluids the list of fluids to consume
-	 * @return whether all fluids could be consumed
-	 */
-	protected boolean consumeInputs(List<Fluid> fluids) {
-		Iterator<Fluid> iterator = fluids.iterator();
-		while(iterator.hasNext()) {
-			Fluid fluid = iterator.next();
-			if(fluid.isEmpty()) {
-				iterator.remove();
-				continue;
-			}
-
-			int amount = fluid.getMillibuckets();
-
-			for(FluidProvider provider : this.getFluidInputs()) {
-				if(provider.isEmpty())
-					continue;
-
-				if(!provider.match(fluid.getType()))
-					continue;
-
-				amount -= provider.get(amount);
-				if(amount <= 0)
-					break;
-			}
-
-			if(amount <= 0)
-				iterator.remove();
-			else
-				fluid.setMillibuckets(amount);
-		}
-
-		return fluids.isEmpty();
-	}
-
-
 
 }

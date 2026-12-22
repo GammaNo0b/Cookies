@@ -12,14 +12,13 @@ import org.bukkit.inventory.ItemStack;
 import me.gamma.cookies.init.Items;
 import me.gamma.cookies.object.block.machine.LatexExtractorBlock;
 import me.gamma.cookies.object.item.ItemConsumer;
-import me.gamma.cookies.object.item.ItemSupplier;
 import me.gamma.cookies.util.ItemBuilder;
 import me.gamma.cookies.util.ItemUtils;
 import me.gamma.cookies.util.collection.PersistentDataObject;
 
 
 
-public class LatexExtractor extends AbstractItemGenerationMachine<LatexExtractor, LatexExtractorBlock> implements ItemSupplier {
+public class LatexExtractor extends AbstractItemGenerationMachine<LatexExtractor, LatexExtractorBlock> {
 
 	private static final String KEY_LATEX = "latex";
 	private static final String KEY_LATEX_TICKS = "latexticks";

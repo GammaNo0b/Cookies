@@ -54,4 +54,19 @@ public interface BlockFaceConfigurable {
 		return false;
 	}
 
+
+	/**
+	 * Returns the flag enabling the given block faces.
+	 * 
+	 * @param allowedFaces the list of allowed faces
+	 * @return the flag
+	 */
+	public static byte createFlags(BlockFace[] allowedFaces) {
+		byte flags = 0;
+		for(BlockFace face : allowedFaces)
+			if(face.isCartesian())
+				flags |= 1 << face.ordinal();
+		return flags;
+	}
+
 }

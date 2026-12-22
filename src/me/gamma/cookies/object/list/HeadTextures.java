@@ -127,6 +127,7 @@ public class HeadTextures {
 	public static final String ADVANCED_MACHINE_CASING = "7b7c9b6a23f21cca2b362b85b36dece3d8389e363014defe5b92ff6ee64f1ae";
 	public static final String IMPROVED_MACHINE_CASING = "56a7d2195ff7674bbb12e2f7578a2a63c54a980e64744450ac6656e05a790499";
 	public static final String PERFECTED_MACHINE_CASING = "5175bdf47aea1a4bf1d349be6b7fa4ab37f479672f4c43aca57511b427ab4";
+	public static final String CHUTE = "8eb81ef8902379650ba79f45723d6b9c888388a00fc4e192f3454fe193882ee1";
 	public static final String SOUND_MUFFLER = "d7df3c28ef665b5b128f4090df6e4bbca24ef444b57f215de915d88d5c42fe18";
 
 	// Machines
@@ -157,7 +158,7 @@ public class HeadTextures {
 	public static final String CRUSHER = "0d61ab0136c69d7caddd566d2e9bcb35fdc5f9e3ca351e27362abf1374c4e58";
 	public static final String COMPRESSOR = "e48337f7ede15c3b2f8dc6a63bd92874cdf74ec862b4118c7e35559ce8b4d";
 	public static final String BIO_PRESS = "321cd347f0224cebc4b0fd4f2993921d31385a5dd5253f7c5732027ff5fe6";
-	public static final String SMELTERY = "8eb81ef8902379650ba79f45723d6b9c888388a00fc4e192f3454fe193882ee1";
+	public static final String SMELTERY = "a76efa7ecda4655c30085f39a628f005ac5f506bed66009be9e72580972b1016";
 	public static final String SAWMILL = "1707e2964e81c6c99ca7f9917a2e3f6b459e9811698239f43bd162381191d75e";
 	public static final String LATEX_EXTRACTOR = "2986794521869e8327ef81dbc35c9856bc4051df9888d81eab212442b176a82f";
 	public static final String FREEZER = "f4bb171a16f9e5fc05e7d4136e4931571126756620bd795951906a31a2ecaa29";

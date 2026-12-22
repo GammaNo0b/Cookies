@@ -27,4 +27,12 @@ public abstract class AbstractFluidProcessingMachineBlock<B extends AbstractFlui
 	 */
 	public abstract int getInputCapacity();
 
+	/**
+	 * Returns the tank gui for the input tank with the given index.
+	 * 
+	 * @param tank the tank index
+	 * @return the tank gui
+	 */
+	public abstract TankGui getInputTankGui(int tank);
+
 }

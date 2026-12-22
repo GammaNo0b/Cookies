@@ -310,6 +310,7 @@ public class Items {
 
 	// Technical Components
 	public static final CustomItem CIRCUIT_BOARD = ITEMS.register(new CustomItem("§fCircuit Board", Material.HEAVY_WEIGHTED_PRESSURE_PLATE));
+	public static final CustomBlockItem CHUTE = ITEMS.register(new CustomBlockItem(Blocks.CHUTE, "§fChute").setDescription("§7Drop your stuff on the ground."));
 	public static final CustomBlockItem LIGHT_CONVEYOR_BELT = ITEMS.register(new CustomBlockItem(Blocks.LIGHT_CONVEYOR_BELT, "§fLight Conveyor Belt"));
 	public static final CustomBlockItem MEDIUM_CONVEYOR_BELT = ITEMS.register(new CustomBlockItem(Blocks.MEDIUM_CONVEYOR_BELT, "§fMedium Conveyor Belt"));
 	public static final CustomBlockItem HEAVY_CONVEYOR_BELT = ITEMS.register(new CustomBlockItem(Blocks.HEAVY_CONVEYOR_BELT, "§fHeavy Conveyor Belt"));
@@ -498,7 +499,7 @@ public class Items {
 	public static final TankItem PERFECTED_TANK = ITEMS.register(new TankItem(Blocks.PERFECTED_TANK));
 	public static final MachineItem FLUID_PUMP = ITEMS.register(new MachineItem(Blocks.FLUID_PUMP));
 	public static final MachineItem OIL_PUMP = ITEMS.register(new MachineItem(Blocks.OIL_PUMP));
-	public static final MachineItem OIL_REFINERY = ITEMS.register(new MachineItem(Blocks.OIL_REFINERY));
+	public static final MachineItem REFINERY = ITEMS.register(new MachineItem(Blocks.REFINERY));
 	public static final EnderLinkedBlockItem<Fluid, EnderTankBlock> ENDER_TANK = ITEMS.register(new EnderLinkedBlockItem<>(Blocks.ENDER_TANK, "§eEnder Tank"));
 	public static final CustomBlockItem WASTE_BARREL = ITEMS.register(new CustomBlockItem(Blocks.WASTE_BARREL, "§fWaste Barrel"));
 

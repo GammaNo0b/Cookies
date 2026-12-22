@@ -319,7 +319,7 @@ public class Quarry extends AbstractItemProcessingMachine<Quarry, QuarryBlock> {
 
 	@Override
 	protected boolean finishProcess() {
-		while(!this.storeOutputs(this.drops)) {
+		while(!this.storeItemOutputs(this.drops)) {
 			if(!this.tryPushItems()) {
 				return false;
 			}

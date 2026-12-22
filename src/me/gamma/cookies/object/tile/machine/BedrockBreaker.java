@@ -58,7 +58,7 @@ public class BedrockBreaker extends AbstractItemGenerationMachine<BedrockBreaker
 		ItemStack dust = new ItemBuilder(Items.BEDROCK_DUST).setAmount(this.processingDusts).build();
 		ArrayList<ItemStack> items = new ArrayList<>();
 		items.add(dust);
-		boolean stored = this.storeOutputs(items);
+		boolean stored = this.storeItemOutputs(items);
 		this.processingDusts = stored || items.isEmpty() ? 0 : items.get(0).getAmount();
 
 		while(this.tryPushItems());

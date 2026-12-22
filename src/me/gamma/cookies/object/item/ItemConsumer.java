@@ -3,6 +3,7 @@ package me.gamma.cookies.object.item;
 
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import org.bukkit.Chunk;
@@ -210,6 +211,74 @@ public interface ItemConsumer extends DataStorage {
 			return stack;
 
 		return this.addStack(stack, amount);
+	}
+
+
+	/**
+	 * Tries to consume all the items from the given list from the input slots of this {@link ItemConsumer}. Returns true if all items could be consumed
+	 * and false otherwise. The list of items will contain the items not beeing consumed.
+	 * 
+	 * @param items the list of items to consume
+	 * @return whether all items could be consumed
+	 */
+	default void consumeItemInputs(List<ItemStack> items) {
+		this.consumeItemInputs(items, 0);
+	}
+
+
+	/**
+	 * Tries to consume all the items from the given list from the input slots of this {@link ItemConsumer}. Leaves <code>keep</code> items behind.
+	 * Returns true if all items could be consumed and false otherwise. The list of items will contain the items not beeing consumed.
+	 * 
+	 * @param items the list of items to consume
+	 * @param keep  the amount of items to leave in each slot
+	 * @return whether all items could be consumed
+	 */
+	default void consumeItemInputs(List<ItemStack> items, int keep) {
+		consumeItemInputs(this.getItemInputs(), items, keep);
+	}
+
+
+	/**
+	 * Tries to consume all the items from the given list from the input list of this {@link ItemConsumer}. Leaves <code>keep</code> items behind. Returns
+	 * true if all items could be consumed and false otherwise. The list of items will contain the items not beeing consumed.
+	 * 
+	 * @param inputs the list of input item providers
+	 * @param items  the list of items to consume
+	 * @param keep   the amount of items to leave in each slot
+	 * @return whether all items could be consumed
+	 */
+	public static void consumeItemInputs(List<Provider<ItemStack>> inputs, List<ItemStack> items, int keep) {
+		Iterator<ItemStack> iterator = items.iterator();
+		while(iterator.hasNext()) {
+			ItemStack stack = iterator.next();
+			if(ItemUtils.isEmpty(stack)) {
+				iterator.remove();
+				continue;
+			}
+
+			int amount = stack.getAmount();
+
+			for(Provider<ItemStack> provider : inputs) {
+				if(provider.isEmpty())
+					continue;
+
+				if(!provider.match(stack))
+					continue;
+
+				int available = provider.amount() - keep;
+				if(available <= 0)
+					continue;
+
+				amount -= provider.get(available);
+				if(amount <= 0)
+					break;
+			}
+
+			stack.setAmount(amount);
+			if(ItemUtils.isEmpty(stack))
+				iterator.remove();
+		}
 	}
 
 

@@ -71,7 +71,7 @@ public class VoidOreMiner extends AbstractItemGenerationMachine<VoidOreMiner, Vo
 
 		List<ItemStack> list = new ArrayList<>();
 		list.add(this.processing);
-		while(!this.storeOutputs(list)) {
+		while(!this.storeItemOutputs(list)) {
 			if(!this.tryPushItems()) {
 				return false;
 			}

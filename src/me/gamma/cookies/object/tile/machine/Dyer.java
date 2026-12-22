@@ -155,7 +155,7 @@ public class Dyer extends AbstractItemProcessingMachine<Dyer, DyerBlock> {
 	protected boolean finishProcess() {
 		List<ItemStack> results = new ArrayList<>();
 		results.add(this.processing);
-		if(!this.storeOutputs(results))
+		if(!this.storeItemOutputs(results))
 			return false;
 
 		this.processing = null;

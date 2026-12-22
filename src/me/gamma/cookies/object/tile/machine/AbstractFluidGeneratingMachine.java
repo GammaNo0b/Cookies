@@ -12,6 +12,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 import me.gamma.cookies.object.block.machine.AbstractFluidGeneratingMachineBlock;
+import me.gamma.cookies.object.block.machine.AbstractFluidGeneratingMachineBlock.TankGui;
 import me.gamma.cookies.object.fluid.Fluid;
 import me.gamma.cookies.object.fluid.FluidConsumer;
 import me.gamma.cookies.object.fluid.FluidProvider;
@@ -66,6 +67,14 @@ public abstract class AbstractFluidGeneratingMachine<T extends AbstractFluidGene
 
 
 	@Override
+	public void setupInventory(Inventory inventory) {
+		super.setupInventory(inventory);
+
+		this.updateTanks();
+	}
+
+
+	@Override
 	public void listBlockFaceProperties(List<Config> configs) {
 		configs.add(this.createFluidOutputBlockFaceConfig());
 		super.listBlockFaceProperties(configs);
@@ -94,6 +103,19 @@ public abstract class AbstractFluidGeneratingMachine<T extends AbstractFluidGene
 	public void tick() {
 		this.tryPushFluid();
 		super.tick();
+		this.updateTanks();
+	}
+
+
+	/**
+	 * Updates the tanks in the gui.
+	 */
+	protected void updateTanks() {
+		Inventory gui = this.getInventory();
+		for(int i = 0; i < this.customBlock.getOutputTanks(); ++i) {
+			TankGui tankGui = this.customBlock.getOutputTankGui(i);
+			updateTank(gui, tankGui, this.outputTanks[i], this.customBlock.getOutputCapacity());
+		}
 	}
 
 
@@ -147,11 +169,11 @@ public abstract class AbstractFluidGeneratingMachine<T extends AbstractFluidGene
 	}
 
 
-	public static void updateTank(Inventory gui, int column, int columns, int row, int rows, Fluid tank, int capacity) {
-		int offset = row * 9 + column;
-		for(int r = 0; r < rows; ++r) {
-			ItemStack icon = createTankIcon(tank, capacity, rows - r - 1, rows);
-			for(int c = 0; c < columns; ++c)
+	public static void updateTank(Inventory gui, TankGui tankGui, Fluid tank, int capacity) {
+		int offset = tankGui.row() * 9 + tankGui.column();
+		for(int r = 0; r < tankGui.rows(); ++r) {
+			ItemStack icon = createTankIcon(tank, capacity, tankGui.rows() - r - 1, tankGui.rows());
+			for(int c = 0; c < tankGui.columns(); ++c)
 				gui.setItem(offset + 9 * r + c, icon);
 		}
 	}

@@ -174,7 +174,7 @@ public class TradingMachine extends AbstractItemProcessingMachine<TradingMachine
 				consume.add(cost);
 			}
 
-			this.consumeInputs(consume);
+			this.consumeIngredients(consume);
 
 			trade.setUses(trade.getUses() + 1);
 			villager.setRecipe(i, trade);
@@ -195,7 +195,7 @@ public class TradingMachine extends AbstractItemProcessingMachine<TradingMachine
 		super.finishProcess();
 
 		this.ingredients = null;
-		this.result = this.storeOutput(this.result);
+		this.result = this.storeItemOutput(this.result);
 		return ItemUtils.isEmpty(this.result);
 	}
 

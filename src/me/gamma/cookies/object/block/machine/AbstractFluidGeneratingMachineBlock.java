@@ -27,4 +27,14 @@ public abstract class AbstractFluidGeneratingMachineBlock<B extends AbstractFlui
 	 */
 	public abstract int getOutputCapacity();
 
+	/**
+	 * Returns the tank gui for the output tank with the given index.
+	 * 
+	 * @param tank the tank index
+	 * @return the tank gui
+	 */
+	public abstract TankGui getOutputTankGui(int tank);
+
+	public static record TankGui(int column, int columns, int row, int rows) {}
+
 }

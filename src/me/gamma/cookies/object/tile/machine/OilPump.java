@@ -9,6 +9,7 @@ import org.bukkit.Chunk;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.Inventory;
 
+import me.gamma.cookies.object.block.machine.AbstractFluidGeneratingMachineBlock.TankGui;
 import me.gamma.cookies.object.block.machine.OilPumpBlock;
 import me.gamma.cookies.object.fluid.Fluid;
 import me.gamma.cookies.object.fluid.FluidConsumer;
@@ -149,8 +150,8 @@ public class OilPump extends AbstractGuiMachine<OilPump, OilPumpBlock> implement
 
 
 	private void updateTanks() {
-		AbstractFluidGeneratingMachine.updateTank(this.getInventory(), 1, 2, 1, 4, new Fluid(FluidType.WATER, this.water), WATER_CAPACITY);
-		AbstractFluidGeneratingMachine.updateTank(this.getInventory(), 6, 2, 1, 4, new Fluid(FluidType.CRUDE_OIL, this.oil), OIL_CAPACITY);
+		AbstractFluidGeneratingMachine.updateTank(this.getInventory(), new TankGui(1, 2, 1, 4), new Fluid(FluidType.WATER, this.water), WATER_CAPACITY);
+		AbstractFluidGeneratingMachine.updateTank(this.getInventory(), new TankGui(6, 2, 1, 4), new Fluid(FluidType.CRUDE_OIL, this.oil), OIL_CAPACITY);
 	}
 
 

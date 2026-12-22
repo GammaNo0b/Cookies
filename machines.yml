@@ -461,12 +461,12 @@ oil_pump:
   waterConsumption: 10		# millibuckets of water consumed per attempt of pumping oil
   oilAttempts: 20			# number of attempts to pump one mb oil on average
 
-oil_refinery:
+refinery:
   energyConsumption: 20
   internalCapacity: 10000
   upgradeSlots: 3
   baseSpeed: 1.0
-  refiningEfficiency: 0.8	# The percentage of crude oil that get's refined
+  tankCapacity: 8000		# capacity of input and output tanks
 
 packing_machine:
   basic:

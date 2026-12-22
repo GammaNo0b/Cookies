@@ -279,6 +279,7 @@ public class RecipeInit {
 		c.registerItem(ADVANCED_MACHINE_CASING);
 		c.registerItem(IMPROVED_MACHINE_CASING);
 		c.registerItem(PERFECTED_MACHINE_CASING);
+		c.registerItem(CHUTE);
 		c.registerItem(LIGHT_CONVEYOR_BELT);
 		c.registerItem(MEDIUM_CONVEYOR_BELT);
 		c.registerItem(HEAVY_CONVEYOR_BELT);
@@ -462,7 +463,7 @@ public class RecipeInit {
 		c.registerItem(PERFECTED_TANK);
 		c.registerItem(FLUID_PUMP);
 		c.registerItem(OIL_PUMP);
-		c.registerItem(OIL_REFINERY);
+		c.registerItem(REFINERY);
 		c.registerItem(ENDER_TANK);
 		c.registerItem(WASTE_BARREL);
 
@@ -1173,6 +1174,10 @@ public class RecipeInit {
 		recipe.setIngredient('G', GEM_4);
 		recipe.setIngredient('I', IINGOT_4);
 		recipe.setIngredient('C', IMPROVED_MACHINE_CASING);
+
+		recipe = customRecipe(CHUTE, 4, type, "I I", " H ");
+		recipe.setIngredient('I', Material.IRON_INGOT);
+		recipe.setIngredient('H', Material.HOPPER);
 
 		recipe = customRecipe(LIGHT_CONVEYOR_BELT, 3, type, "TTT", "M R");
 		recipe.setIngredient('T', Material.DRIED_KELP);

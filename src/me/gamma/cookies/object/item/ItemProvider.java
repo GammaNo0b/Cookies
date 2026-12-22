@@ -20,6 +20,7 @@ import me.gamma.cookies.object.property.BigItemStackProperty;
 import me.gamma.cookies.object.property.ItemStackProperty;
 import me.gamma.cookies.util.ItemUtils;
 import me.gamma.cookies.util.RecipeUtils;
+import me.gamma.cookies.util.collection.Holder;
 import me.gamma.cookies.util.collection.PersistentDataObject;
 
 
@@ -122,6 +123,77 @@ public interface ItemProvider extends Provider<ItemStack>, IItemSupplier {
 			if(this.match(stack))
 				return true;
 		return false;
+	}
+
+
+	/**
+	 * Creates an {@link ItemProvider} from the given {@link Holder}.
+	 * 
+	 * @param holder the holder
+	 * @return the created item provider
+	 */
+	public static ItemProvider fromHolder(final Holder<ItemStack> holder) {
+		return new ItemProvider() {
+
+			@Override
+			public void setType(ItemStack type) {
+				int amount = this.amount();
+				if(amount == 0) {
+					holder.set(null);
+				} else {
+					ItemStack stored = type.clone();
+					stored.setAmount(amount);
+					holder.set(stored);
+				}
+			}
+
+
+			@Override
+			public void remove(int amount) {
+				ItemUtils.increaseItem(holder.get(), -amount);
+			}
+
+
+			@Override
+			public ItemStack getType() {
+				ItemStack stored = holder.get();
+				return ItemUtils.isEmpty(stored) ? null : stored;
+			}
+
+
+			@Override
+			public int capacity() {
+				ItemStack stored = holder.get();
+				return stored == null ? 64 : stored.getMaxStackSize();
+			}
+
+
+			@Override
+			public boolean canChangeType(ItemStack type) {
+				return true;
+			}
+
+
+			@Override
+			public int amount() {
+				ItemStack stored = holder.get();
+				return ItemUtils.isEmpty(stored) ? 0 : stored.getAmount();
+			}
+
+
+			@Override
+			public void add(ItemStack type, int amount) {
+				ItemStack stored = holder.get();
+				if(ItemUtils.isEmpty(stored)) {
+					stored = type.clone();
+					stored.setAmount(amount);
+					holder.set(stored);
+				} else {
+					ItemUtils.increaseItem(stored, amount);
+				}
+			}
+
+		};
 	}
 
 

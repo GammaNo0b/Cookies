@@ -21,6 +21,7 @@ public class SpawnerFix extends SimpleCookieListener {
 		super("spawner_data_placement_fix");
 	}
 
+
 	@EventHandler
 	public void onBlockPlace(final BlockPlaceEvent event) {
 		if(!this.isEnabled())

@@ -20,6 +20,7 @@ import me.gamma.cookies.object.block.BackpackBlock;
 import me.gamma.cookies.object.block.BlockInventoryProvider;
 import me.gamma.cookies.object.block.CardPileBlock;
 import me.gamma.cookies.object.block.ChunkLoader;
+import me.gamma.cookies.object.block.ChuteBlock;
 import me.gamma.cookies.object.block.ClownfishChestBlock;
 import me.gamma.cookies.object.block.Computer;
 import me.gamma.cookies.object.block.ConveyorBeltBlock;
@@ -62,8 +63,8 @@ import me.gamma.cookies.object.block.machine.MineralExtractorBlock;
 import me.gamma.cookies.object.block.machine.MobGrinderBlock;
 import me.gamma.cookies.object.block.machine.ObsidianGeneratorBlock;
 import me.gamma.cookies.object.block.machine.OilPumpBlock;
-import me.gamma.cookies.object.block.machine.OilRefineryBlock;
 import me.gamma.cookies.object.block.machine.QuarryBlock;
+import me.gamma.cookies.object.block.machine.RefineryBlock;
 import me.gamma.cookies.object.block.machine.RocketAssemblerBlock;
 import me.gamma.cookies.object.block.machine.SawmillBlock;
 import me.gamma.cookies.object.block.machine.SmelteryBlock;
@@ -131,6 +132,7 @@ public class Blocks {
 	// Electric Components
 
 	// Technical Components
+	public static final ChuteBlock CHUTE = BLOCKS.register(new ChuteBlock());
 	public static final ConveyorBeltBlock LIGHT_CONVEYOR_BELT = BLOCKS.register(new ConveyorBeltBlock(ConveyorBeltBlock.Type.LIGHT));
 	public static final ConveyorBeltBlock MEDIUM_CONVEYOR_BELT = BLOCKS.register(new ConveyorBeltBlock(ConveyorBeltBlock.Type.MEDIUM));
 	public static final ConveyorBeltBlock HEAVY_CONVEYOR_BELT = BLOCKS.register(new ConveyorBeltBlock(ConveyorBeltBlock.Type.HEAVY));
@@ -248,7 +250,7 @@ public class Blocks {
 	public static final FluidGeneratorBlock ADVANCED_BIO_GENERATOR = BLOCKS.register(new FluidGeneratorBlock("Bio Generator", HeadTextures.BIO_GENERATOR, MachineTier.ADVANCED, FluidType.BIO_MASS));
 	public static final FluidGeneratorBlock IMPROVED_BIO_GENERATOR = BLOCKS.register(new FluidGeneratorBlock("Bio Generator", HeadTextures.BIO_GENERATOR, MachineTier.IMPROVED, FluidType.BIO_MASS));
 	public static final FluidGeneratorBlock PERFECTED_BIO_GENERATOR = BLOCKS.register(new FluidGeneratorBlock("Bio Generator", HeadTextures.BIO_GENERATOR, MachineTier.PERFECTED, FluidType.BIO_MASS));
-	public static final FluidGeneratorBlock DIESEL_GENERATOR = BLOCKS.register(new FluidGeneratorBlock("§eDiesel Generator", HeadTextures.DIESEL_GENERATOR, null, FluidType.REFINED_OIL));
+	public static final FluidGeneratorBlock DIESEL_GENERATOR = BLOCKS.register(new FluidGeneratorBlock("§eDiesel Generator", HeadTextures.DIESEL_GENERATOR, null, FluidType.DIESEL));
 	public static final LightningGeneratorBlock LIGHTNING_GENERATOR = BLOCKS.register(new LightningGeneratorBlock());
 	public static final CreativeGeneratorBlock CREATIVE_GENERATOR = BLOCKS.register(new CreativeGeneratorBlock());
 
@@ -302,7 +304,7 @@ public class Blocks {
 	public static final TankBlock PERFECTED_TANK = BLOCKS.register(new TankBlock(MachineTier.PERFECTED, 64000));
 	public static final FluidPumpBlock FLUID_PUMP = BLOCKS.register(new FluidPumpBlock());
 	public static final OilPumpBlock OIL_PUMP = BLOCKS.register(new OilPumpBlock());
-	public static final OilRefineryBlock OIL_REFINERY = BLOCKS.register(new OilRefineryBlock());
+	public static final RefineryBlock REFINERY = BLOCKS.register(new RefineryBlock());
 	public static final EnderTankBlock ENDER_TANK = BLOCKS.register(new EnderTankBlock());
 	public static final WasteBarrelBlock WASTE_BARREL = BLOCKS.register(new WasteBarrelBlock());
 

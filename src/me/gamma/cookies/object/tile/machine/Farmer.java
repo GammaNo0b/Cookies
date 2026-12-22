@@ -164,7 +164,7 @@ public class Farmer extends AbstractItemProcessingMachine<Farmer, FarmerBlock> {
 
 	@Override
 	protected boolean finishProcess() {
-		while(!this.storeOutputs(this.drops))
+		while(!this.storeItemOutputs(this.drops))
 			if(!this.tryPushItems())
 				return false;
 

@@ -3,6 +3,7 @@ package me.gamma.cookies.object.fluid;
 
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import org.bukkit.Chunk;
@@ -189,6 +190,46 @@ public interface FluidConsumer extends DataStorage {
 			return fluid;
 
 		return this.addFluid(fluid);
+	}
+
+
+	/**
+	 * Tries to consume all the fluids from the given list from the input tanks of this {@link FluidConsumer}. Returns true if all fluids could be
+	 * consumed and false otherwise. The list of fluids will contain the fluids not being consumed.
+	 * 
+	 * @param fluids the list of fluids to consume
+	 * @return whether all fluids could be consumed
+	 */
+	default boolean consumeFluidInputs(List<Fluid> fluids) {
+		Iterator<Fluid> iterator = fluids.iterator();
+		while(iterator.hasNext()) {
+			Fluid fluid = iterator.next();
+			if(fluid.isEmpty()) {
+				iterator.remove();
+				continue;
+			}
+
+			int amount = fluid.getMillibuckets();
+
+			for(FluidProvider provider : this.getFluidInputs()) {
+				if(provider.isEmpty())
+					continue;
+
+				if(!provider.match(fluid.getType()))
+					continue;
+
+				amount -= provider.get(amount);
+				if(amount <= 0)
+					break;
+			}
+
+			if(amount <= 0)
+				iterator.remove();
+			else
+				fluid.setMillibuckets(amount);
+		}
+
+		return fluids.isEmpty();
 	}
 
 

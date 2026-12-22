@@ -302,7 +302,7 @@ public class Crafter extends AbstractItemProcessingMachine<Crafter, CrafterBlock
 		if(this.reuse) {
 			this.addInput(gui, this.processing);
 		} else {
-			this.processing = this.storeOutput(this.processing);
+			this.processing = this.storeItemOutput(this.processing);
 		}
 		this.tryPushItems();
 
@@ -585,8 +585,10 @@ public class Crafter extends AbstractItemProcessingMachine<Crafter, CrafterBlock
 				for(int i = 0; i < patterns.length; i++) {
 					if(i != last) {
 						pattern = patterns[i];
-						if(crafter.apply(pattern.recipe))
+						if(crafter.apply(pattern.recipe)) {
+							this.last = i;
 							return pattern;
+						}
 					}
 				}
 

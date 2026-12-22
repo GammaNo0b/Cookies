@@ -32,11 +32,21 @@ public abstract class AbstractCraftingMachineBlock<B extends AbstractCraftingMac
 
 
 	/**
-	 * Returns the list of all machine recipes machines of this block can offer.
+	 * Returns the list of all machine recipes machines this block can offer.
 	 * 
 	 * @return the list of recipes
 	 */
 	public abstract List<MachineRecipe> getAllMachineRecipes();
+
+
+	/**
+	 * Returns the slot to store the recipe book button.
+	 * 
+	 * @return the slot
+	 */
+	public int getRecipesSlot() {
+		return MachineConstants.RECIPES_SLOT;
+	}
 
 
 	/**

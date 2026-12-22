@@ -2,44 +2,18 @@
 package me.gamma.cookies.object.block.machine;
 
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.bukkit.Color;
 import org.bukkit.Material;
-import org.bukkit.Particle;
 import org.bukkit.block.Block;
-import org.bukkit.block.TileState;
-import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.LeatherArmorMeta;
-import org.bukkit.persistence.PersistentDataHolder;
 
-import io.netty.util.internal.MathUtil;
-import me.gamma.cookies.manager.ParticleManager;
-import me.gamma.cookies.object.fluid.FluidProvider;
-import me.gamma.cookies.object.fluid.FluidSupplier;
-import me.gamma.cookies.object.fluid.FluidType;
-import me.gamma.cookies.object.gui.BlockFaceConfig.Config;
-import me.gamma.cookies.object.gui.task.InventoryTask;
-import me.gamma.cookies.object.gui.task.StaticInventoryTask;
 import me.gamma.cookies.object.gui.util.ColorGrid;
 import me.gamma.cookies.object.list.HeadTextures;
-import me.gamma.cookies.object.property.BooleanProperty;
-import me.gamma.cookies.object.property.ColorProperty;
-import me.gamma.cookies.object.property.IntegerProperty;
-import me.gamma.cookies.object.property.ItemStackProperty;
-import me.gamma.cookies.object.property.PropertyBuilder;
 import me.gamma.cookies.object.tile.machine.Dyer;
 import me.gamma.cookies.util.InventoryUtils;
 import me.gamma.cookies.util.ItemBuilder;
-import me.gamma.cookies.util.ItemUtils;
-import me.gamma.cookies.util.collection.Holder;
-import me.gamma.cookies.util.core.MinecraftItemHelper;
-import me.gamma.cookies.util.math.MathHelper;
 
 
 
